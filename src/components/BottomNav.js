@@ -1,0 +1,6 @@
+import { Pressable, Text, View } from 'react-native';
+import { styles } from '../styles';
+
+export default function BottomNav({ active, onChange }) {
+  return <View style={styles.bottomNav}><Pressable style={styles.navItem} onPress={() => onChange('home')}><Text style={[styles.navIcon, active === 'home' && styles.navActive]}>◉</Text><Text style={[styles.navLabel, active === 'home' && styles.navActive]}>Explore</Text></Pressable><Pressable style={styles.navItem} onPress={() => onChange('events')}><Text style={styles.navIcon}>▦</Text><Text style={styles.navLabel}>Events</Text></Pressable><Pressable style={styles.addNavButton} onPress={() => onChange('create')}><Text style={styles.addNavText}>+</Text></Pressable><Pressable style={styles.navItem} onPress={() => onChange('map')}><Text style={[styles.navIcon, active === 'map' && styles.navActive]}>●</Text><Text style={[styles.navLabel, active === 'map' && styles.navActive]}>Map</Text></Pressable><Pressable style={styles.navItem} onPress={() => onChange('profile')}><Text style={[styles.navIcon, active === 'profile' && styles.navActive]}>●</Text><Text style={[styles.navLabel, active === 'profile' && styles.navActive]}>Profile</Text></Pressable></View>;
+}
